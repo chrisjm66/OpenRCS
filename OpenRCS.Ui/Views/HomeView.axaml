@@ -3,23 +3,25 @@
              xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
              xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
              xmlns:viewModels="clr-namespace:OpenRCS.ViewModels"
+             xmlns:controls="clr-namespace:OpenRCS.Controls"
              x:DataType="viewModels:HomeViewModel"
              mc:Ignorable="d" d:DesignWidth="1120" d:DesignHeight="720"
              x:Class="OpenRCS.Views.HomeView">
-    <Grid RowDefinitions="*,Auto">
-        <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" Width="360" Spacing="28">
-            <StackPanel Spacing="8">
-                <TextBlock Classes="page-title">OpenRCS</TextBlock>
-                <TextBlock Classes="page-subtitle" FontSize="17">Open-source rail control simulator</TextBlock>
-            </StackPanel>
-
-            <StackPanel Spacing="8">
-                <Button Classes="primary-button" HorizontalAlignment="Stretch" Command="{Binding ClickStartSimulationCommand}">Start a simulation</Button>
-                <Button Classes="secondary-button" HorizontalAlignment="Stretch" Command="{Binding ClickLoadSimulationCommand}">Load a simulation</Button>
-                <Button Classes="secondary-button" HorizontalAlignment="Stretch" Command="{Binding ClickSettingsCommand}">Settings</Button>
-                <Button Classes="secondary-button" HorizontalAlignment="Stretch" Command="{Binding ClickQuitCommand}">Quit</Button>
-            </StackPanel>
+    <Grid RowDefinitions="Auto,*,Auto">
+        <StackPanel Orientation="Horizontal" Margin="32,16" Spacing="12">
+            <Path Stroke="{StaticResource Accent}" StrokeThickness="3" VerticalAlignment="Center"
+                  Data="M0,6 H32 M0,18 H32 M6,18 L18,6" />
+            <TextBlock Classes="brand">OpenRCS</TextBlock>
+            <TextBlock Classes="muted" VerticalAlignment="Center">Open Source Rail Control Simulator</TextBlock>
         </StackPanel>
-
+        <controls:RoutePanel Grid.Row="1" />
+        <Grid Grid.Row="2" ColumnDefinitions="*,Auto" Margin="16">
+            <StackPanel Orientation="Horizontal" Spacing="10">
+                <Button IsEnabled="False" Command="{Binding ClickLoadSimulationCommand}">Load simulation</Button>
+                <Button IsEnabled="False" Command="{Binding ClickSettingsCommand}">Settings</Button>
+                <Button Command="{Binding ClickQuitCommand}">Quit</Button>
+            </StackPanel>
+            <Button Grid.Column="1" Classes="primary" Command="{Binding ClickStartSimulationCommand}">New simulation</Button>
+        </Grid>
     </Grid>
 </UserControl>

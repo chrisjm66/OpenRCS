@@ -1,124 +1,67 @@
 <Styles xmlns="https://github.com/avaloniaui"
         xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
-    <!-- A restrained control-room palette: diagram state is more prominent than chrome. -->
     <Styles.Resources>
-        <Color x:Key="OpenRcsBackgroundColor">#FF0E121B</Color>
-        <Color x:Key="OpenRcsSurfaceColor">#FF171720</Color>
-        <Color x:Key="OpenRcsRaisedSurfaceColor">#FF20202B</Color>
-        <Color x:Key="OpenRcsForegroundColor">#FFF1F5F9</Color>
-        <Color x:Key="OpenRcsSecondaryForegroundColor">#FFAEBCCD</Color>
-        <Color x:Key="OpenRcsPrimaryColor">#FFA855F7</Color>
-        <Color x:Key="OpenRcsPrimaryHoverColor">#FFC084FC</Color>
-        <Color x:Key="OpenRcsAccentColor">#FFC084FC</Color>
-        <Color x:Key="OpenRcsPositiveColor">#FF43B982</Color>
-        <Color x:Key="OpenRcsBorderColor">#FF34303F</Color>
-        <Color x:Key="OpenRcsCanvasColor">#FF101722</Color>
-
-        <SolidColorBrush x:Key="OpenRcsBackgroundBrush" Color="{DynamicResource OpenRcsBackgroundColor}" />
-        <SolidColorBrush x:Key="OpenRcsSurfaceBrush" Color="{DynamicResource OpenRcsSurfaceColor}" />
-        <SolidColorBrush x:Key="OpenRcsRaisedSurfaceBrush" Color="{DynamicResource OpenRcsRaisedSurfaceColor}" />
-        <SolidColorBrush x:Key="OpenRcsForegroundBrush" Color="{DynamicResource OpenRcsForegroundColor}" />
-        <SolidColorBrush x:Key="OpenRcsSecondaryForegroundBrush" Color="{DynamicResource OpenRcsSecondaryForegroundColor}" />
-        <SolidColorBrush x:Key="OpenRcsPrimaryBrush" Color="{DynamicResource OpenRcsPrimaryColor}" />
-        <SolidColorBrush x:Key="OpenRcsPrimaryHoverBrush" Color="{DynamicResource OpenRcsPrimaryHoverColor}" />
-        <SolidColorBrush x:Key="OpenRcsAccentBrush" Color="{DynamicResource OpenRcsAccentColor}" />
-        <SolidColorBrush x:Key="OpenRcsPositiveBrush" Color="{DynamicResource OpenRcsPositiveColor}" />
-        <SolidColorBrush x:Key="OpenRcsBorderBrush" Color="{DynamicResource OpenRcsBorderColor}" />
-        <SolidColorBrush x:Key="OpenRcsCanvasBrush" Color="{DynamicResource OpenRcsCanvasColor}" />
+        <SolidColorBrush x:Key="Desk">#18181A</SolidColorBrush>
+        <SolidColorBrush x:Key="Field">#000000</SolidColorBrush>
+        <SolidColorBrush x:Key="Rule">#38383C</SolidColorBrush>
+        <SolidColorBrush x:Key="Ink">#F4F4F5</SolidColorBrush>
+        <SolidColorBrush x:Key="Muted">#A8A8B0</SolidColorBrush>
+        <SolidColorBrush x:Key="Accent">#A855F7</SolidColorBrush>
+        <SolidColorBrush x:Key="AccentLight">#D1AAFF</SolidColorBrush>
     </Styles.Resources>
 
     <Style Selector="Window">
-        <Setter Property="Background" Value="{DynamicResource OpenRcsBackgroundBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OpenRcsForegroundBrush}" />
+        <Setter Property="Background" Value="{StaticResource Desk}" />
+        <Setter Property="Foreground" Value="{StaticResource Ink}" />
         <Setter Property="FontFamily" Value="avares://Avalonia.Fonts.Inter/Assets#Inter" />
         <Setter Property="FontSize" Value="14" />
     </Style>
-
-    <Style Selector="TextBlock">
-        <Setter Property="Foreground" Value="{DynamicResource OpenRcsForegroundBrush}" />
+    <Style Selector="TextBlock.muted">
+        <Setter Property="Foreground" Value="{StaticResource Muted}" />
+        <Setter Property="FontSize" Value="13" />
     </Style>
-
-    <Style Selector="TextBlock.page-title">
-        <Setter Property="FontSize" Value="28" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="LetterSpacing" Value="-0.4" />
-    </Style>
-
-    <Style Selector="TextBlock.section-title">
+    <Style Selector="TextBlock.brand">
         <Setter Property="FontSize" Value="20" />
+        <Setter Property="FontWeight" Value="Bold" />
+    </Style>
+    <Style Selector="TextBlock.route">
+        <Setter Property="FontSize" Value="32" />
+        <Setter Property="FontWeight" Value="SemiBold" />
+        <Setter Property="LetterSpacing" Value="-0.8" />
+        <Setter Property="TextWrapping" Value="Wrap" />
+    </Style>
+    <Style Selector="TextBlock.metric">
+        <Setter Property="FontFeatures" Value="tnum" />
         <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
-
-    <Style Selector="TextBlock.page-subtitle, TextBlock.muted">
-        <Setter Property="Foreground" Value="{DynamicResource OpenRcsSecondaryForegroundBrush}" />
-    </Style>
-
-    <Style Selector="Border.panel">
-        <Setter Property="Background" Value="{DynamicResource OpenRcsSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource OpenRcsBorderBrush}" />
-        <Setter Property="BorderThickness" Value="1" />
-        <Setter Property="CornerRadius" Value="0" />
-    </Style>
-
     <Style Selector="Button">
-        <Setter Property="CornerRadius" Value="0" />
-        <Setter Property="Padding" Value="14,9" />
-        <Setter Property="FontWeight" Value="SemiBold" />
-        <Setter Property="BorderThickness" Value="1" />
+        <Setter Property="VerticalContentAlignment">Center</Setter>
+        <Setter Property="HorizontalContentAlignment">Center</Setter>
     </Style>
-
-    <Style Selector="Button.primary-button">
-        <Setter Property="Background" Value="{DynamicResource OpenRcsPrimaryBrush}" />
-        <Setter Property="Foreground" Value="White" />
-        <Setter Property="BorderBrush" Value="{DynamicResource OpenRcsPrimaryBrush}" />
-    </Style>
-
-    <Style Selector="Button.primary-button:pointerover">
-        <Setter Property="Background" Value="{DynamicResource OpenRcsPrimaryHoverBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource OpenRcsPrimaryHoverBrush}" />
-    </Style>
-
-    <Style Selector="Button.secondary-button">
+    <Style Selector="Button">
         <Setter Property="Background" Value="Transparent" />
-        <Setter Property="Foreground" Value="{DynamicResource OpenRcsForegroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource OpenRcsBorderBrush}" />
+        <Setter Property="Foreground" Value="{StaticResource Ink}" />
+        <Setter Property="Padding" Value="16,8" />
+        <Setter Property="MinHeight" Value="40" />
+        <Setter Property="CornerRadius" Value="4" />
+        <Setter Property="BorderThickness" Value="0" />
     </Style>
-
-    <Style Selector="Button.secondary-button:pointerover">
-        <Setter Property="Background" Value="{DynamicResource OpenRcsRaisedSurfaceBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource OpenRcsAccentBrush}" />
+    <Style Selector="Button.primary">
+        <Setter Property="Background" Value="{StaticResource Accent}" />
+        <Setter Property="Foreground" Value="{StaticResource Field}" />
+        <Setter Property="FontWeight" Value="SemiBold" />
     </Style>
-
-    <Style Selector="Button.menu-button">
-        <Setter Property="Background" Value="{DynamicResource OpenRcsRaisedSurfaceBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OpenRcsForegroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource OpenRcsBorderBrush}" />
-        <Setter Property="HorizontalContentAlignment" Value="Left" />
-        <Setter Property="Padding" Value="16,13" />
+    <Style Selector="Button.primary:pointerover /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource AccentLight}" />
+        <Setter Property="Foreground" Value="{StaticResource Field}" />
     </Style>
-
-    <Style Selector="Button.menu-button:pointerover">
-        <Setter Property="Background" Value="#FF30213F" />
-        <Setter Property="BorderBrush" Value="{DynamicResource OpenRcsAccentBrush}" />
-    </Style>
-
-    <Style Selector="Button:focus-visible">
-        <Setter Property="BorderBrush" Value="{DynamicResource OpenRcsAccentBrush}" />
+    <Style Selector="Button:focus-visible /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="BorderBrush" Value="{StaticResource AccentLight}" />
         <Setter Property="BorderThickness" Value="2" />
     </Style>
-
-    <Style Selector="Button:disabled">
-        <Setter Property="Opacity" Value="0.48" />
-    </Style>
-
-    <Style Selector="TextBox">
-        <Setter Property="Background" Value="{DynamicResource OpenRcsSurfaceBrush}" />
-        <Setter Property="Foreground" Value="{DynamicResource OpenRcsForegroundBrush}" />
-        <Setter Property="BorderBrush" Value="{DynamicResource OpenRcsBorderBrush}" />
-        <Setter Property="CornerRadius" Value="0" />
-    </Style>
-
-    <Style Selector="TextBox:focus">
-        <Setter Property="BorderBrush" Value="{DynamicResource OpenRcsPrimaryBrush}" />
+    <Style Selector="ListBoxItem:selected /template/ ContentPresenter#PART_ContentPresenter">
+        <Setter Property="Background" Value="{StaticResource Rule}" />
+        <Setter Property="BorderBrush" Value="{StaticResource Accent}" />
+        <Setter Property="BorderThickness" Value="4,0,0,0" />
     </Style>
 </Styles>

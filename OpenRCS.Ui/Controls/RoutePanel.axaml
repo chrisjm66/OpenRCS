@@ -1,0 +1,27 @@
+<UserControl xmlns="https://github.com/avaloniaui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:vm="clr-namespace:OpenRCS.ViewModels"
+             xmlns:controls="clr-namespace:OpenRCS.Controls"
+             x:DataType="vm:RouteBrowserViewModel" x:Class="OpenRCS.Controls.RoutePanel">
+    <Grid Background="{StaticResource Field}">
+        <StackPanel Margin="32" Spacing="16" VerticalAlignment="Center"
+                    IsVisible="{Binding SelectedScenario, Converter={x:Static ObjectConverters.IsNull}}">
+            <TextBlock Text="{Binding Message}" />
+            <Button Classes="primary" IsVisible="{Binding LoadFailed}" Command="{Binding LoadRoutesCommand}">Retry</Button>
+        </StackPanel>
+        <Grid RowDefinitions="Auto,*,Auto" IsVisible="{Binding SelectedScenario, Converter={x:Static ObjectConverters.IsNotNull}}">
+            <StackPanel Margin="32,32,32,0" Spacing="8">
+                <TextBlock Classes="route" Text="{Binding SelectedScenario.Name}" />
+                <TextBlock Classes="muted" TextWrapping="Wrap" Text="{Binding SelectedScenario.Description}" />
+            </StackPanel>
+            <controls:SimulationCanvas Grid.Row="1" ClipToBounds="True" Scenario="{Binding SelectedScenario}" />
+            <Grid Grid.Row="2" Margin="32,0,32,24" ColumnDefinitions="*,Auto">
+                <StackPanel Orientation="Horizontal" Spacing="16">
+                    <TextBlock Classes="metric" Text="{Binding SelectedScenario.SignalDiagram.Signals.Count, StringFormat='{}{0} signals'}" />
+                    <TextBlock Classes="metric" Text="{Binding SelectedScenario.SignalDiagram.Switches.Count, StringFormat='{}{0} switches'}" />
+                </StackPanel>
+                <TextBlock Grid.Column="1" Classes="muted">Scroll to zoom · Right-drag to pan</TextBlock>
+            </Grid>
+        </Grid>
+    </Grid>
+</UserControl>

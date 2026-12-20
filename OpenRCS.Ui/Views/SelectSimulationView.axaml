@@ -5,51 +5,28 @@
              xmlns:vm="clr-namespace:OpenRCS.ViewModels"
              mc:Ignorable="d" d:DesignWidth="1120" d:DesignHeight="720"
              x:DataType="vm:SelectSimulationViewModel"
+             xmlns:controls="clr-namespace:OpenRCS.Controls"
              x:Name="Root"
              x:Class="OpenRCS.Views.SelectSimulationView">
-    <Border Padding="32">
-        
-    <Grid RowDefinitions="Auto,*" RowSpacing="28">
-        <StackPanel Spacing="10">
-            <TextBlock Classes="page-title">Choose a simulation</TextBlock>
-            <TextBlock Classes="page-subtitle">Select a route to inspect its layout before opening the control diagram.</TextBlock>
-            <Button Classes="secondary-button" HorizontalAlignment="Left" Padding="12,6" Command="{Binding ClickBackCommand}">Back to menu</Button>
-        </StackPanel>
-
-        <Grid Grid.Row="1" ColumnDefinitions="350,28,*" MinHeight="0">
-            <Border Grid.Column="0" Classes="panel" Padding="8">
-                <ItemsControl ItemsSource="{Binding Scenarios}">
-                    <ItemsControl.ItemTemplate>
-                        <DataTemplate>
-                            <Button Classes="menu-button"
-                                    HorizontalAlignment="Stretch"
-                                    Margin="0,0,0,4"
-                                    Command="{Binding #Root.DataContext?.ClickScenarioCommand}"
-                                    CommandParameter="{Binding}">
-                                <StackPanel Spacing="4">
-                                    <TextBlock Text="{Binding Name}" FontSize="16" />
-                                    <TextBlock Text="{Binding Description}" Classes="muted" TextWrapping="Wrap" />
-                                </StackPanel>
-                            </Button>
-                        </DataTemplate>
-                    </ItemsControl.ItemTemplate>
-                </ItemsControl>
-            </Border>
-
-            <Border Grid.Column="2" Classes="panel" Padding="28"
-                    DataContext="{Binding SelectedScenario}"
-                    IsVisible="{Binding $self.DataContext, Converter={x:Static ObjectConverters.IsNotNull}}">
-                <Grid RowDefinitions="Auto,Auto,*,Auto" RowSpacing="14">
-                    <TextBlock Text="{Binding Name}" Classes="section-title" />
-                    <TextBlock Grid.Row="1" Text="{Binding Description}" Classes="page-subtitle" TextWrapping="Wrap" />
-                    <StackPanel Grid.Row="3" Spacing="10">
-                        <TextBlock Classes="muted">The diagram opens with a fitted view. Use the wheel to zoom and right-drag to pan.</TextBlock>
-                        <Button Classes="primary-button" HorizontalAlignment="Left" Command="{Binding #Root.DataContext?.ClickStartSimulationCommand}">Open simulation</Button>
-                    </StackPanel>
-                </Grid>
-            </Border>
+    <Grid ColumnDefinitions="240,*" RowDefinitions="*,Auto">
+        <Grid RowDefinitions="Auto,*">
+            <TextBlock Classes="brand" Margin="24,24,24,16">Route library</TextBlock>
+            <ListBox Grid.Row="1" ItemsSource="{Binding Scenarios}" SelectedItem="{Binding SelectedScenario, Mode=TwoWay}"
+                     Background="Transparent" BorderThickness="0">
+                <ListBox.ItemTemplate>
+                    <DataTemplate>
+                        <TextBlock Text="{Binding Name}" Margin="8" TextWrapping="Wrap" />
+                    </DataTemplate>
+                </ListBox.ItemTemplate>
+            </ListBox>
         </Grid>
+        <controls:RoutePanel Grid.Column="1" />
+        <Border Grid.Row="1" Grid.ColumnSpan="2" BorderBrush="{StaticResource Rule}" BorderThickness="0,1,0,0" Padding="16">
+            <Grid ColumnDefinitions="*,Auto">
+                <Button Command="{Binding ClickBackCommand}">Back to menu</Button>
+                <Button Grid.Column="1" Classes="primary" IsEnabled="{Binding SelectedScenario, Converter={x:Static ObjectConverters.IsNotNull}}"
+                        Command="{Binding ClickStartSimulationCommand}">Open simulation</Button>
+            </Grid>
+        </Border>
     </Grid>
-        
-    </Border>
 </UserControl>

@@ -1,17 +1,15 @@
-using System.Collections.ObjectModel;
-using CommunityToolkit.Mvvm.ComponentModel;
 using CommunityToolkit.Mvvm.Input;
-using Core.Scenario;
 
 namespace OpenRCS.ViewModels;
 
-public partial class SelectSimulationViewModel(MainViewModel mainViewModel) : ViewModelBase
+public partial class SelectSimulationViewModel : RouteBrowserViewModel
 {
-    private readonly MainViewModel _mainViewModel = mainViewModel;
+    private readonly MainViewModel _mainViewModel;
 
-    [ObservableProperty] private ObservableCollection<Scenario> _scenarios = new(ScenarioTester.CreateTestScenarios());
-
-    [ObservableProperty] private Scenario? _selectedScenario;
+    public SelectSimulationViewModel(MainViewModel mainViewModel)
+    {
+        _mainViewModel = mainViewModel;
+    }
 
     [RelayCommand]
     private void OnClickBack()
@@ -20,17 +18,10 @@ public partial class SelectSimulationViewModel(MainViewModel mainViewModel) : Vi
     }
 
     [RelayCommand]
-    private void OnClickScenario(Scenario scenario)
-    {
-        SelectedScenario = scenario;
-    }
-
-    [RelayCommand]
     private void OnClickStartSimulation()
     {
         if (SelectedScenario is not null)
         {
-            
             _mainViewModel.GoSimulation(SelectedScenario);
         }
     }

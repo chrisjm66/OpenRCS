@@ -3,7 +3,7 @@ using CommunityToolkit.Mvvm.Input;
 
 namespace OpenRCS.ViewModels;
 
-public partial class HomeViewModel(MainViewModel mainViewModel) : ViewModelBase
+public partial class HomeViewModel(MainViewModel mainViewModel) : RouteBrowserViewModel
 {
     private readonly MainViewModel _mainViewModel = mainViewModel;
 
