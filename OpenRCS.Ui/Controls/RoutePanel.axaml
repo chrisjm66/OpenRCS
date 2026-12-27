@@ -15,13 +15,6 @@
                 <TextBlock Classes="muted" TextWrapping="Wrap" Text="{Binding SelectedScenario.Description}" />
             </StackPanel>
             <controls:SimulationCanvas Grid.Row="1" ClipToBounds="True" Scenario="{Binding SelectedScenario}" />
-            <Grid Grid.Row="2" Margin="32,0,32,24" ColumnDefinitions="*,Auto">
-                <StackPanel Orientation="Horizontal" Spacing="16">
-                    <TextBlock Classes="metric" Text="{Binding SelectedScenario.SignalDiagram.Signals.Count, StringFormat='{}{0} signals'}" />
-                    <TextBlock Classes="metric" Text="{Binding SelectedScenario.SignalDiagram.Switches.Count, StringFormat='{}{0} switches'}" />
-                </StackPanel>
-                <TextBlock Grid.Column="1" Classes="muted">Scroll to zoom · Right-drag to pan</TextBlock>
-            </Grid>
         </Grid>
     </Grid>
 </UserControl>

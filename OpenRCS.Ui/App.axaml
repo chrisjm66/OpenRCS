@@ -1,6 +1,7 @@
 <Application xmlns="https://github.com/avaloniaui"
              xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
              x:Class="OpenRCS.App"
+             Name="OpenRCS"
              xmlns:local="using:OpenRCS"
              RequestedThemeVariant="Dark">
 
@@ -12,4 +13,15 @@
         <FluentTheme />
         <StyleInclude Source="avares://OpenRCS.Ui/Styles/OpenRcsTheme.axaml" />
     </Application.Styles>
+    
+    <NativeMenu.Menu>
+       <NativeMenu>
+           <NativeMenuItem Header="File" IsVisible="True">
+              <NativeMenu>
+                  <NativeMenuItem Header="New Simulation"/>
+                  <NativeMenuItem Header="Open Saved Simulation" />
+              </NativeMenu> 
+           </NativeMenuItem>
+       </NativeMenu> 
+    </NativeMenu.Menu>
 </Application>

@@ -4,6 +4,7 @@
     <option name="projectPerEditor">
       <map>
         <entry key="OpenRCS.Ui/App.axaml" value="OpenRCS.Ui/OpenRCS.Ui.csproj" />
+        <entry key="OpenRCS.Ui/Controls/RoutePanel.axaml" value="OpenRCS.Ui/OpenRCS.Ui.csproj" />
         <entry key="OpenRCS.Ui/Controls/SimulationCanvas.axaml" value="OpenRCS.Ui/OpenRCS.Ui.csproj" />
         <entry key="OpenRCS.Ui/Controls/SimulationController.axaml" value="OpenRCS.Ui/OpenRCS.Ui.csproj" />
         <entry key="OpenRCS.Ui/Styles/OpenRcsTheme.axaml" value="OpenRCS.Ui/OpenRCS.Ui.csproj" />

@@ -49,7 +49,7 @@ public class Server
     public void StartServerAsync()
     {
         app.RunAsync();
-        Console.WriteLine($"Server started at {DateTime.Now}");
+        Console.WriteLine($"Server started at {DateTime.Now} on {app.Urls.ToString()}");
     }
 
     public void StopServerAsync()

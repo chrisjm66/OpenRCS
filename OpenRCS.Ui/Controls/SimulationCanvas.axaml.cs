@@ -134,8 +134,8 @@ public partial class SimulationCanvas : UserControl
         var position = map(signal.Position);
         var scale = Math.Clamp(_camera.Zoom, 0.75, 1.5);
         var aspect = signal.SignalId.Value.Contains("ENTRY", StringComparison.Ordinal)
-            ? Color.Parse("#FF43B982")
-            : Color.Parse("#FFEA6A73");
+            ? Color.Parse("#FF00FF00")
+            : Color.Parse("#FFFF0000");
 
         var lampSize = 8 * scale;
         var lamp = new Ellipse
