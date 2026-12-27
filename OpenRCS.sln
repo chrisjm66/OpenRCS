@@ -8,6 +8,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenRCS.Server", "OpenRCS.S
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenRCS.Shared", "OpenRCS.Shared\OpenRCS.Shared.csproj", "{D0B7D751-9B0E-4474-A46B-89100DDAEACC}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "OpenRCS.Tests", "OpenRCS.Tests\OpenRCS.Tests.csproj", "{FC89F34C-65AD-4627-AA3E-433D5301D0F2}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -16,9 +18,9 @@ Global
 	GlobalSection(ProjectConfigurationPlatforms) = postSolution
 		{DE412316-2187-4EA8-86EE-1AEFCAF86701}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{DE412316-2187-4EA8-86EE-1AEFCAF86701}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DE412316-2187-4EA8-86EE-1AEFCAF86701}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
 		{DE412316-2187-4EA8-86EE-1AEFCAF86701}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{DE412316-2187-4EA8-86EE-1AEFCAF86701}.Release|Any CPU.Build.0 = Release|Any CPU
-		{DE412316-2187-4EA8-86EE-1AEFCAF86701}.Debug|Any CPU.Deploy.0 = Debug|Any CPU
 		{E1D628C8-2DCA-4D9C-991B-87306978D978}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
 		{E1D628C8-2DCA-4D9C-991B-87306978D978}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{E1D628C8-2DCA-4D9C-991B-87306978D978}.Release|Any CPU.ActiveCfg = Release|Any CPU
@@ -31,5 +33,12 @@ Global
 		{D0B7D751-9B0E-4474-A46B-89100DDAEACC}.Debug|Any CPU.Build.0 = Debug|Any CPU
 		{D0B7D751-9B0E-4474-A46B-89100DDAEACC}.Release|Any CPU.ActiveCfg = Release|Any CPU
 		{D0B7D751-9B0E-4474-A46B-89100DDAEACC}.Release|Any CPU.Build.0 = Release|Any CPU
+		{FC89F34C-65AD-4627-AA3E-433D5301D0F2}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{FC89F34C-65AD-4627-AA3E-433D5301D0F2}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{FC89F34C-65AD-4627-AA3E-433D5301D0F2}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{FC89F34C-65AD-4627-AA3E-433D5301D0F2}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
 	EndGlobalSection
 EndGlobal
