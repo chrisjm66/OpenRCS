@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   test:
-    name: Test on Linux
+    name: Unit Tests
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
